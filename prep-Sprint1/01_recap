@@ -1,9 +1,222 @@
-Exercise 1-2: Binary to Decimal
+EXERCISE 1-2: BINARY TO DECIMAL
+Convert these numbers, represented in binary, to their decimal equivalents.
+10 (binary) = ______ (decimal)
+111 (binary) = ______ (decimal)
+1010 (binary) = ______ (decimal)
+
 10(binary) = 2
 111(binary) = 7
 1010(binary) = 10
+//////////////////////////////
 
-Exercise 1-3
+EXERCISE 1-3: DECIMAL TO BINARY
+Convert these numbers, represented in decimal, to their binary equivalents.
+3 (decimal) = ______ (binary)
+8 (decimal) = ______ (binary)
+14 (decimal) = ______ (binary)
+
+
 3(decimal)= 11
 8(decimal)=1000
 14(decimal)= 1110
+////////////////////////
+
+
+EXERCISE 1-4: BINARY TO HEXADECIMAL
+Convert these numbers, represented in binary, to their hexadecimal equivalents. Don’t convert to decimal if you can help it! The goal is to move directly
+from binary to hexadecimal.
+10 (binary) = ______ (hexadecimal)
+11110000 (binary) = ______ (hexadecimal)
+You can check your answers in Appendix A.
+
+10 (binary) = 2(hexadecimal)
+11110000 (binary) = F0(hexadecimal)
+//////////////////////////////
+
+EXERCISE 1-5: HEXADECIMAL TO BINARY
+Convert these numbers, represented in hexadecimal, to their binary equivalents. Don’t convert to decimal if you can help it! The goal is to move directly
+from hexadecimal to binary.
+1A (hexadecimal) = _____ (binary)
+C3A0 (hexadecimal) = ______ (binary)
+You can check your answers in Appendix A.
+
+
+1A (hexadecimal) = 1011(binary)
+C3A0 (hexadecimal) = 1100001110100000 (C -(12) 1100 3-0011 A-(10)1010 0-0000) (binary)
+/////////////////////////
+EXERCISE 2-1:
+CREATE YOUR OWN SYSTEM FOR REPRESENTING TEX T
+Define a way to represent the uppercase letters A through D as 8-bit numbers,
+and then encode the word DAD into 24 bits using your system. There’s no single right answer to this; see Appendix A for an example answer. Bonus: show
+your encoded 24-bit number in hexadecimal too.
+
+
+
+CREATE YOUR OWN SYSTEM FOR REPRESENTING TEX T
+Define a way to represent the uppercase letters A through D as 8-bit numbers,
+and then encode the word DAD into 24 bits using your system. There’s no single right answer to this; see Appendix A for an example answer. Bonus: show
+your encoded 24-bit number in hexadecimal too.
+
+
+A → 00001010
+B → 00001011
+C → 00001100
+D → 00001101
+DAD -  00001101  00001010   00001101
+
+binary: 
+D → 00001101 = 13  
+A → 00001010 = 10  
+D → 00001101 = 13  
+
+hex:
+0000  1101  0000   1010   0000   1101
+
+0000 → 0
+1101 → D
+0000 → 0
+1010 → A
+0000 → 0
+1101 → D
+
+0D0A0D
+//////////////////////////////
+EXERCISE 2-2: ENCODE AND DECODE ASCII
+Using Table 2-1, encode the following words to ASCII binary and hexadecimal,
+using a byte for each character. Remember that there are different values for
+uppercase and lowercase letters.
+• Hello
+• 5 cats
+Using Table 2-1, decode the following words. Each character is represented as an 8-bit ASCII value with spaces added for clarity.
+• 01000011 01101111 01100110 01100110 01100101 01100101
+• 01010011 01101000 01101111 01110000
+Using Table 2-1, decode the following word. Each character is represented as an 8-bit hexadecimal value with spaces added for clarity.
+• 43 6C 61 72 69 6E 65 74
+Answers are in Appendix A.
+
+Hello: 5bit
+HEX: 48 65 6C 6C 6F
+BINARY: 01001000 01100101 01101100 01101100 01101111
+
+5 cats: 6bit
+hex: 35 20 63 61 74 73
+Binary: 00110101 00100000 01100011 01100001 01110100 01110011
+
+2part:
+01000011 01101111 01100110 01100110 01100101 01100101
+Coffee
+
+01010011 01101000 01101111 01110000
+Shop
+
+part 3
+
+43 6C 61 72 69 6E 65 74
+Clarinet
+
+//////////////////////
+
+EXERCISE 2-3:
+CR E AT E YOUR OW N SYS T E M FOR R E PR E SE N T ING
+GR AYSCALE
+Define a way to digitally represent black, white, dark gray, and light gray.
+There’s no single right answer to this; see Appendix A for an example answer.
+CREATE YOUR OWN SYSTEM FOR RePRESENTING
+GRAYSCALE
+00 → black  
+01 → dark gray  
+10 → light gray  
+11 → white  
+
+imagine 16 pix
+each pixels = 2bits
+imagine (16*2=32bits) left ->right:
+11 11 11 00
+11 10 11 00
+11 11 11 00
+00 10 00 00
+/////////////////////////////
+
+exeraise 2/4
+
+Part 1
+I represent the image as a 4×4 grid of pixels. Each pixel is encoded using 2 bits to represent grayscale values. I define the values as follows:
+00 = black
+01 = dark gray
+10 = light gray
+11 = white
+The image contains 4×4 = 16 pixels. Since each pixel uses 2 bits, the total size of the image is 16 × 2 = 32 bits.
+Part 2
+I describe the flower image row by row, from left to right and top to bottom. The pixel values are:
+Row 1: 11 11 11 00
+Row 2: 11 10 11 00
+Row 3: 11 11 11 00
+Row 4: 00 10 00 00
+If we combine all rows into one continuous binary sequence, we get:
+11111100 11101100 11111100 00100000
+Or as a single 32-bit number:
+11111100111011001111110000100000
+Part 3
+To explain this system to another person, I would say that the image is stored as a sequence of pixels arranged in a 4×4 grid. Each pixel is represented by 2 bits, which correspond to a shade of gray. To decode the image, you split the binary data into groups of 2 bits, then read them from left to right and top to bottom, reconstructing each row of pixels. Using the mapping (00 black, 01 dark gray, 10 light gray, 11 white), the original image can be drawn from the binary data without seeing the original picture.
+/////////////////////////////////////////////
+
+
+
+EXERCISE 2-5: WRITE A TRUTH TABLE FOR A LOGICAL EXPRESSION Table 2-7 shows three inputs for a logical expression. Complete the truth table output for the expression (A OR B) AND C. The answer is in Appendix A. Table 2-7: (A OR B) AND C Truth Table 
+A B C Output 
+0 0 0 0
+0 0 1 0
+0 1 0 0
+0 1 1 1
+1 0 0 0
+1 0 1 1
+1 1 0 0
+1 1 1 1
+
+
+////////////////////////////
+EXERCISE 5-1: PRACTICE BINARY ADDITION
+You can now practice what you’ve just learned. Try the following addition
+problems:
+0001 + 0010 = 0011
+0011 + 0001 = 0100
+0101 + 0011 = 1000
+0111 + 0011 = 1010
+See Appendix A for answers.
+
+/////////////////////////////////////////
+EXERCISE 5-2: FIND THE T WO’S COMPLEMENT
+Find the 4-bit two’s complement of 6. See Appendix A for the answer
+
+To solve this, I first write the number 6 in 4-bit binary form, which is 0110. Then I flip all the bits (change 0 to 1 and 1 to 0), which gives 1001. After that, I add 1 to the result: 1001 + 1 = 1010. The final result, 1010, is the 4-bit two’s complement representation of 6 (which represents −6)
+
+Step            | Result
+----------------|--------
+Decimal number  | 6
+Binary (4-bit)  | 0110
+Flip bits       | 1001
+Add 1           | 1010
+Final result    | 1010  (−6)
+///////////////////////////////////////////////
+
+EXERCISE 5-3: ADD TWO BINARY NUMBERS AND
+INTERPRET AS SIGNED AND UNSIGNED
+Add 1000 and 0110. Interpret your work as signed numbers. Then interpret it
+as unsigned. Do the results make sense? See Appendix A for the answer
+
+answer:
+To solve the problem, we first add the two binary numbers: 1000 + 0110 = 1110. Then we interpret the result in two different ways. As unsigned numbers, 1000 equals 8 and 0110 equals 6, so the sum is 14, which matches 1110 in binary. As signed numbers (using 4-bit two’s complement), 1000 represents −8 and 0110 represents 6, so the sum is −2, which corresponds to 1110. The results make sense in both cases, but the meaning depends on whether the numbers are interpreted as signed or unsigned
+
+Step                | Value
+--------------------|--------
+Binary addition     | 1000 + 0110 = 1110
+
+Unsigned:
+1000                | 8
+0110                | 6
+Result (1110)       | 14
+
+Signed (two’s complement):
+1000                | -8
+0110                | 6
+Result (1110)       | -2
